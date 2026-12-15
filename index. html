@@ -1,0 +1,1120 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدواتك اليومية | أدوات ذكية وسريعة للمبتدئين</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#090b14',
+              card: '#121629',
+              border: '#232946',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- jsPDF for Image to PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- QRCode.js for QR Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #090b14;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Purple/Blue Gradient Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb-1 {
+      position: absolute;
+      top: -12%;
+      right: -8%;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(139, 92, 246, 0) 70%);
+      filter: blur(40px);
+    }
+    .orb-2 {
+      position: absolute;
+      bottom: -15%;
+      left: -10%;
+      width: 560px;
+      height: 560px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0) 70%);
+      filter: blur(45px);
+    }
+
+    /* Requested Background Watermark: (تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓) */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      opacity: 0.055;
+    }
+    .watermark-row {
+      white-space: nowrap;
+      font-size: clamp(1.35rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #c4b5fd;
+      transform: rotate(-18deg);
+      display: flex;
+      gap: 4rem;
+    }
+
+    /* Glass Card Hover */
+    .tool-card {
+      background: linear-gradient(145deg, rgba(22, 27, 48, 0.88), rgba(15, 19, 36, 0.92));
+      border: 1px solid rgba(139, 92, 246, 0.18);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3659;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6d28d9;
+    }
+
+    /* Print Styles for CV Maker */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #cv-printable, #cv-printable * {
+        visibility: visible !important;
+      }
+      #cv-printable {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+        border: none !important;
+        z-index: 99999 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-600 selection:text-white">
+
+  <!-- Ambient Gradient Background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+  </div>
+
+  <!-- Background Watermark Layer -->
+  <div class="watermark-layer" aria-hidden="true">
+    <div class="watermark-row">
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+    </div>
+    <div class="watermark-row" style="transform: rotate(-18deg) translateX(80px);">
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+    </div>
+    <div class="watermark-row">
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+    </div>
+    <div class="watermark-row" style="transform: rotate(-18deg) translateX(-60px);">
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+      <span>(تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)</span>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#090b14]/80 border-b border-violet-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-lg shadow-violet-600/30 group-hover:scale-105 transition-transform">
+            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="text-lg sm:text-xl font-extrabold bg-gradient-to-l from-violet-300 via-indigo-200 to-blue-300 bg-clip-text text-transparent">
+              أدواتك اليومية
+            </span>
+            <p class="text-[11px] text-slate-400 hidden sm:block -mt-1">كل ما تحتاجه في مكان واحد</p>
+          </div>
+        </a>
+
+        <!-- Join Group Button -->
+        <button id="open-community-btn" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all active:scale-95 shrink-0">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>انضم لجروب تليجرام / واتساب</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero & Search Bar -->
+    <section id="top" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold mb-4">
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
+        <span>9 أدوات مجانية تعمل 100% داخل متصفحك بدون إنترنت أو سيرفر</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-3 leading-tight">
+        أنجز مهامك اليومية في
+        <span class="bg-gradient-to-l from-violet-400 via-fuchsia-300 to-blue-400 bg-clip-text text-transparent">ثوانٍ معدودة</span>
+      </h1>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base mb-7">
+        مجموعة أدوات بسيطة وسريعة مصممة خصيصاً للمبتدئين: تحويل وضغط الصور، إنشاء سيرة ذاتية، رموز QR، حساب العمر، العملات، وكلمات المرور.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="max-w-xl mx-auto relative">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-4 pointer-events-none"></i>
+          <input
+            id="tool-search"
+            type="text"
+            placeholder="ابحث عن أداة... (مثال: PDF، ضغط، QR، سيرة ذاتية، عملات)"
+            class="w-full pr-12 pl-12 py-3.5 rounded-2xl bg-[#121629]/90 border border-violet-500/30 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent shadow-xl shadow-black/30 text-sm sm:text-base"
+          />
+          <button id="clear-search-btn" type="button" title="مسح البحث"
+            class="hidden absolute left-3 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-14 flex-1">
+      <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-search" class="hidden text-center py-16">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800/70 border border-slate-700 flex items-center justify-center text-slate-400">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-1">لم يتم العثور على أداة مطابقة</h3>
+        <p class="text-slate-400 text-sm mb-4">جرّب البحث بكلمة أخرى مثل "صور" أو "حاسبة" أو "نص".</p>
+        <button id="reset-search-btn" type="button"
+          class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold transition-colors">
+          عرض جميع الأدوات
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-violet-500/20 bg-[#090b14]/80 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
+        <div class="flex items-center gap-2 font-semibold text-slate-300">
+          <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500"></i>
+          <span>Made for beginners</span>
+          <span class="text-slate-600">|</span>
+          <span>أدواتك اليومية</span>
+        </div>
+        <div class="text-xs sm:text-sm text-violet-300/90 font-semibold">
+          (تطوير 𝑴𝒐𝒉𝒂𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚𓅓)
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tool Modal -->
+  <div id="tool-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div id="tool-modal-box" class="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl bg-[#101426] border border-violet-500/30 shadow-2xl shadow-violet-950/50 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 bg-[#141931]">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-icon-wrap" class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-white shrink-0">
+            <i id="modal-icon" data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white truncate">الأداة</h2>
+            <p id="modal-subtitle" class="text-xs text-slate-400 truncate"></p>
+          </div>
+        </div>
+        <button id="close-modal-btn" type="button" title="إغلاق"
+          class="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 transition-colors shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- Tool UI injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Modal (Telegram / WhatsApp) -->
+  <div id="community-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-[#101426] border border-violet-500/30 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-violet-400"></i>
+          <span>انضم لمجتمعنا</span>
+        </h3>
+        <button id="close-community-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+        انضم إلى جروب المبتدئين للحصول على أدوات مجانية جديدة، شروحات يومية، وتحديثات الموقع أولاً بأول.
+      </p>
+      <div class="space-y-3">
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 font-bold transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="send" class="w-5 h-5 text-sky-400"></i>
+            <span>انضم لجروب تليجرام</span>
+          </span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 font-bold transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+            <span>انضم لجروب واتساب</span>
+          </span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-4 text-center">
+        يمكنك تعديل روابط تليجرام وواتساب لاحقاً من الكود قبل النشر على Vercel.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-xl shadow-emerald-950/50">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toast-msg">تم النسخ بنجاح!</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. Utilities: Toast & Clipboard Copy (with fallback)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg = 'تم النسخ بنجاح!', isError = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-bold shadow-xl transition-all ${
+        isError ? 'bg-rose-600 shadow-rose-950/50' : 'bg-emerald-600 shadow-emerald-950/50'
+      }`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    async function copyText(text, label = 'تم النسخ بنجاح!') {
+      if (text === undefined || text === null || String(text).trim() === '') {
+        showToast('لا يوجد محتوى للنسخ!', true);
+        return;
+      }
+      const str = String(text);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(str);
+          showToast(label);
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label);
+      } catch (err) {
+        showToast('تعذر النسخ تلقائياً', true);
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================
+    // 2. Tools Catalog Definition
+    // =========================================================
+    const TOOLS = [
+      {
+        id: 'img2pdf',
+        title: 'تحويل الصور إلى PDF',
+        subtitle: 'ارفع عدة صور ورتبها وحمّلها في ملف PDF واحد',
+        description: 'دمج الصور (JPG, PNG, WEBP) في مستند PDF جاهز للطباعة والمشاركة بضغطة زر.',
+        icon: 'file-image',
+        gradient: 'from-violet-600 to-indigo-600',
+        keywords: 'pdf صور تحويل دمج image converter'
+      },
+      {
+        id: 'compress',
+        title: 'ضغط الصور',
+        subtitle: 'قلّل حجم الصور مع الحفاظ على الجودة',
+        description: 'تحكم في نسبة الجودة وشاهد الفرق بين الحجم الأصلي والحجم المضغوط فوراً.',
+        icon: 'minimize-2',
+        gradient: 'from-blue-600 to-cyan-500',
+        keywords: 'ضغط تقليل حجم صور compress image quality'
+      },
+      {
+        id: 'qr',
+        title: 'مولّد رمز QR',
+        subtitle: 'أنشئ رمز QR لأي رابط أو نص',
+        description: 'حوّل روابطك أو نصوصك أو أرقامك إلى رمز QR احترافي قابل للتحميل كصورة.',
+        icon: 'qr-code',
+        gradient: 'from-fuchsia-600 to-purple-600',
+        keywords: 'qr باركود رابط نص توليد code'
+      },
+      {
+        id: 'cv',
+        title: 'صانع السيرة الذاتية (CV)',
+        subtitle: 'أنشئ سيرة ذاتية مرتبة واحفظها PDF',
+        description: 'أدخل بياناتك ومهاراتك وشاهد المعاينة الفورية ثم اطبعها أو احفظها PDF.',
+        icon: 'file-text',
+        gradient: 'from-indigo-600 to-blue-500',
+        keywords: 'سيرة ذاتية cv resume وظيفة طباعة pdf'
+      },
+      {
+        id: 'age',
+        title: 'حاسبة العمر',
+        subtitle: 'احسب عمرك الدقيق بالسنوات والأشهر والأيام',
+        description: 'اعرف عمرك بالتفصيل وإجمالي الأيام التي عشتها والوقت المتبقي لعيد ميلادك.',
+        icon: 'calendar-days',
+        gradient: 'from-emerald-500 to-teal-600',
+        keywords: 'عمر تاريخ ميلاد أيام شهور سنوات age'
+      },
+      {
+        id: 'percent',
+        title: 'حاسبة النسبة المئوية والخصم',
+        subtitle: 'احسب النسب المئوية والأسعار بعد الخصم',
+        description: 'حاسبة سريعة لحساب نسبة من مبلغ أو معرفة السعر النهائي بعد التخفيض.',
+        icon: 'percent',
+        gradient: 'from-amber-500 to-orange-600',
+        keywords: 'نسبة مئوية خصم تخفيض سعر percentage discount'
+      },
+      {
+        id: 'currency',
+        title: 'محول العملات (أوفلاين)',
+        subtitle: 'تحويل الجنيه المصري إلى دولار وريال ويورو',
+        description: 'تحويل سريع بين EGP و USD و SAR و EUR بأسعار صرف ثابتة قابلة للتعديل.',
+        icon: 'coins',
+        gradient: 'from-cyan-600 to-blue-600',
+        keywords: 'عملات جنيه دولار ريال يورو صرف egp usd sar eur'
+      },
+      {
+        id: 'password',
+        title: 'مولّد كلمات المرور',
+        subtitle: 'أنشئ كلمات سر قوية وآمنة لحساباتك',
+        description: 'تحكم في الطول والرموز والأرقام مع مؤشر قوة كلمة المرور وزر نسخ فوري.',
+        icon: 'key-round',
+        gradient: 'from-rose-600 to-pink-600',
+        keywords: 'كلمة مرور سر باسورد أمان رموز password'
+      },
+      {
+        id: 'text',
+        title: 'أدوات النصوص',
+        subtitle: 'عدّاد الكلمات وتنظيف المسافات وحالة الأحرف',
+        description: 'احسب الكلمات والأحرف وأزل المسافات الزائدة وحوّل النص إلى كبير أو صغير.',
+        icon: 'type',
+        gradient: 'from-purple-600 to-blue-600',
+        keywords: 'نص كلمات أحرف مسافات كبير صغير text uppercase lowercase'
+      }
+    ];
+
+    // =========================================================
+    // 3. Render Tool Cards & Search
+    // =========================================================
+    const toolsGrid = document.getElementById('tools-grid');
+    const searchInput = document.getElementById('tool-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const emptySearch = document.getElementById('empty-search');
+    const resetSearchBtn = document.getElementById('reset-search-btn');
+
+    function renderCards(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = TOOLS.filter(t => {
+        if (!q) return true;
+        return (
+          t.title.toLowerCase().includes(q) ||
+          t.subtitle.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q) ||
+          t.keywords.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        toolsGrid.innerHTML = '';
+        emptySearch.classList.remove('hidden');
+      } else {
+        emptySearch.classList.add('hidden');
+        toolsGrid.innerHTML = filtered.map(tool => `
+          <button type="button" data-tool-id="${tool.id}"
+            class="tool-card text-right rounded-2xl p-5 flex flex-col justify-between gap-4 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${tool.gradient} flex items-center justify-center text-white shadow-lg shadow-black/30 group-hover:scale-105 transition-transform">
+                  <i data-lucide="${tool.icon}" class="w-6 h-6"></i>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-violet-300 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-lg group-hover:bg-violet-600 group-hover:text-white transition-colors">
+                  <span>افتح الأداة</span>
+                  <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1.5">${tool.title}</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">${tool.description}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    toolsGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-tool-id]');
+      if (card) openTool(card.dataset.toolId);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', val.length === 0);
+      renderCards(val);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards('');
+      searchInput.focus();
+    });
+
+    resetSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards('');
+    });
+
+    // =========================================================
+    // 4. Modals Control
+    // =========================================================
+    const toolModal = document.getElementById('tool-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalIconWrap = document.getElementById('modal-icon-wrap');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    const communityModal = document.getElementById('community-modal');
+    document.getElementById('open-community-btn').addEventListener('click', () => {
+      communityModal.classList.remove('hidden');
+    });
+    document.getElementById('close-community-btn').addEventListener('click', () => {
+      communityModal.classList.add('hidden');
+    });
+    communityModal.addEventListener('click', (e) => {
+      if (e.target === communityModal) communityModal.classList.add('hidden');
+    });
+
+    function closeToolModal() {
+      toolModal.classList.add('hidden');
+      modalBody.innerHTML = '';
+    }
+    closeModalBtn.addEventListener('click', closeToolModal);
+    toolModal.addEventListener('click', (e) => {
+      if (e.target === toolModal) closeToolModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeToolModal();
+        communityModal.classList.add('hidden');
+      }
+    });
+
+    function openTool(toolId) {
+      const tool = TOOLS.find(t => t.id === toolId);
+      if (!tool) return;
+      modalTitle.textContent = tool.title;
+      modalSubtitle.textContent = tool.subtitle;
+      modalIconWrap.className = `w-10 h-10 rounded-xl bg-gradient-to-br ${tool.gradient} flex items-center justify-center text-white shrink-0`;
+      modalIconWrap.innerHTML = `<i data-lucide="${tool.icon}" class="w-5 h-5"></i>`;
+
+      const builders = {
+        img2pdf: initImg2Pdf,
+        compress: initCompressor,
+        qr: initQrGenerator,
+        cv: initCvMaker,
+        age: initAgeCalculator,
+        percent: initPercentageCalculator,
+        currency: initCurrencyConverter,
+        password: initPasswordGenerator,
+        text: initTextTools
+      };
+
+      if (builders[toolId]) {
+        builders[toolId](modalBody);
+      }
+      toolModal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================
+    // TOOL 1: Image to PDF Converter
+    // =========================================================
+    function initImg2Pdf(container) {
+      let images = [];
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <label class="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-violet-500/40 bg-violet-500/5 hover:bg-violet-500/10 cursor-pointer transition-colors text-center">
+            <i data-lucide="upload-cloud" class="w-10 h-10 text-violet-400"></i>
+            <span class="font-bold text-white">اضغط لاختيار الصور (يمكنك اختيار أكثر من صورة)</span>
+            <span class="text-xs text-slate-400">يدعم JPG, PNG, WEBP — تتم المعالجة داخل متصفحك</span>
+            <input id="pdf-img-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-[#151a30] p-3.5 rounded-2xl border border-slate-800">
+            <div class="flex items-center gap-2">
+              <label for="pdf-orientation" class="text-xs font-bold text-slate-300">اتجاه الصفحة:</label>
+              <select id="pdf-orientation" class="bg-[#0d1122] border border-slate-700 text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                <option value="p">عمودي (A4 Portrait)</option>
+                <option value="l">أفقي (A4 Landscape)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="pdf-clear-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors">
+                مسح الكل
+              </button>
+              <button id="pdf-download-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-all disabled:opacity-40" disabled>
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>تحميل ملف PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="pdf-preview-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      `;
+
+      const input = document.getElementById('pdf-img-input');
+      const grid = document.getElementById('pdf-preview-grid');
+      const downloadBtn = document.getElementById('pdf-download-btn');
+      const clearBtn = document.getElementById('pdf-clear-btn');
+      const orientationSelect = document.getElementById('pdf-orientation');
+
+      function renderPreviews() {
+        downloadBtn.disabled = images.length === 0;
+        if (images.length === 0) {
+          grid.innerHTML = `<p class="col-span-full text-center text-xs text-slate-500 py-4">لم يتم اختيار أي صور بعد.</p>`;
+          return;
+        }
+        grid.innerHTML = images.map((img, idx) => `
+          <div class="relative rounded-xl bg-[#151a30] border border-slate-800 p-2 flex flex-col gap-2">
+            <img src="${img.dataUrl}" alt="صورة ${idx + 1}" class="w-full h-32 object-cover rounded-lg" />
+            <div class="flex items-center justify-between gap-1 text-[11px] text-slate-300">
+              <span class="truncate font-semibold">${idx + 1}. ${escapeHtml(img.name)}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                ${idx > 0 ? `<button type="button" data-move-up="${idx}" class="p-1 rounded bg-slate-800 hover:bg-slate-700" title="تقديم"><i data-lucide="chevron-right" class="w-3 h-3"></i></button>` : ''}
+                <button type="button" data-remove="${idx}" class="p-1 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500/40" title="حذف"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      grid.addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-remove]');
+        const up = e.target.closest('[data-move-up]');
+        if (rm) {
+          images.splice(Number(rm.dataset.remove), 1);
+          renderPreviews();
+        } else if (up) {
+          const i = Number(up.dataset.moveUp);
+          [images[i - 1], images[i]] = [images[i], images[i - 1]];
+          renderPreviews();
+        }
+      });
+
+      input.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const dataUrl = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.readAsDataURL(file);
+          });
+          images.push({ name: file.name, dataUrl });
+        }
+        input.value = '';
+        renderPreviews();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        images = [];
+        renderPreviews();
+      });
+
+      downloadBtn.addEventListener('click', async () => {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('مكتبة jsPDF قيد التحميل أو غير متوفرة حالياً', true);
+          return;
+        }
+        downloadBtn.disabled = true;
+        downloadBtn.textContent = 'جاري إنشاء الملف...';
+
+        try {
+          const { jsPDF } = window.jspdf;
+          const orient = orientationSelect.value;
+          const doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' });
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const margin = 10;
+
+          for (let i = 0; i < images.length; i++) {
+            if (i > 0) doc.addPage();
+            const imgEl = await new Promise((resolve, reject) => {
+              const im = new Image();
+              im.onload = () => resolve(im);
+              im.onerror = reject;
+              im.src = images[i].dataUrl;
+            });
+
+            const canvas = document.createElement('canvas');
+            canvas.width = imgEl.naturalWidth;
+            canvas.height = imgEl.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(imgEl, 0, 0);
+            const jpegData = canvas.toDataURL('image/jpeg', 0.92);
+
+            const maxW = pageW - margin * 2;
+            const maxH = pageH - margin * 2;
+            const ratio = Math.min(maxW / imgEl.naturalWidth, maxH / imgEl.naturalHeight);
+            const drawW = imgEl.naturalWidth * ratio;
+            const drawH = imgEl.naturalHeight * ratio;
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+
+            doc.addImage(jpegData, 'JPEG', x, y, drawW, drawH);
+          }
+
+          doc.save('adawatak-images.pdf');
+          showToast('تم تحميل ملف PDF بنجاح!');
+        } catch (err) {
+          showToast('حدث خطأ أثناء إنشاء PDF', true);
+        } finally {
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = `<i data-lucide="download" class="w-4 h-4"></i><span>تحميل ملف PDF</span>`;
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      renderPreviews();
+    }
+
+    // =========================================================
+    // TOOL 2: Image Compressor
+    // =========================================================
+    function initCompressor(container) {
+      let loadedImg = null;
+      let originalFile = null;
+      let compressedBlob = null;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <label class="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-blue-500/40 bg-blue-500/5 hover:bg-blue-500/10 cursor-pointer transition-colors text-center">
+            <i data-lucide="image-plus" class="w-10 h-10 text-blue-400"></i>
+            <span class="font-bold text-white">اختر صورة لضغطها</span>
+            <span class="text-xs text-slate-400">JPG, PNG, WEBP — يتم الضغط محلياً بدون رفع الصورة</span>
+            <input id="comp-input" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <div id="comp-controls" class="hidden space-y-4">
+            <div class="bg-[#151a30] p-4 rounded-2xl border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between text-sm font-bold">
+                <span class="text-slate-300">نسبة الجودة:</span>
+                <span id="comp-quality-val" class="text-violet-300">75%</span>
+              </div>
+              <input id="comp-quality" type="range" min="10" max="100" value="75" class="w-full accent-violet-500 cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+              <div class="bg-[#151a30] p-3.5 rounded-2xl border border-slate-800">
+                <p class="text-xs text-slate-400 mb-1">الحجم الأصلي</p>
+                <p id="comp-before" class="text-lg font-extrabold text-white">—</p>
+              </div>
+              <div class="bg-[#151a30] p-3.5 rounded-2xl border border-slate-800">
+                <p class="text-xs text-slate-400 mb-1">الحجم بعد الضغط</p>
+                <p id="comp-after" class="text-lg font-extrabold text-emerald-400">—</p>
+              </div>
+              <div class="bg-[#151a30] p-3.5 rounded-2xl border border-slate-800">
+                <p class="text-xs text-slate-400 mb-1">نسبة التوفير</p>
+                <p id="comp-saved" class="text-lg font-extrabold text-violet-300">—</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-[#151a30] p-4 rounded-2xl border border-slate-800">
+              <img id="comp-preview" alt="معاينة الصورة المضغوطة" class="w-full sm:w-44 h-36 object-contain rounded-xl bg-black/40" />
+              <div class="flex-1 flex flex-col gap-2 w-full">
+                <button id="comp-download" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white font-bold shadow-lg transition-all">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>تحميل الصورة المضغوطة</span>
+                </button>
+                <button id="comp-copy-stats" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>نسخ تفاصيل الحجم</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const input = document.getElementById('comp-input');
+      const controls = document.getElementById('comp-controls');
+      const qualitySlider = document.getElementById('comp-quality');
+      const qualityVal = document.getElementById('comp-quality-val');
+      const beforeEl = document.getElementById('comp-before');
+      const afterEl = document.getElementById('comp-after');
+      const savedEl = document.getElementById('comp-saved');
+      const previewEl = document.getElementById('comp-preview');
+      const downloadBtn = document.getElementById('comp-download');
+      const copyStatsBtn = document.getElementById('comp-copy-stats');
+
+      function runCompression() {
+        if (!loadedImg || !originalFile) return;
+        const q = Number(qualitySlider.value) / 100;
+        qualityVal.textContent = `${qualitySlider.value}%`;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = loadedImg.naturalWidth;
+        canvas.height = loadedImg.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(loadedImg, 0, 0);
+
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          compressedBlob = blob;
+          beforeEl.textContent = formatBytes(originalFile.size);
+          afterEl.textContent = formatBytes(blob.size);
+          const diff = originalFile.size - blob.size;
+          const pct = originalFile.size > 0 ? Math.round((diff / originalFile.size) * 100) : 0;
+          savedEl.textContent = pct >= 0 ? `${pct}% أقل` : `أكبر بـ ${Math.abs(pct)}%`;
+          previewEl.src = URL.createObjectURL(blob);
+        }, 'image/jpeg', q);
+      }
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        originalFile = file;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            loadedImg = img;
+            controls.classList.remove('hidden');
+            runCompression();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      qualitySlider.addEventListener('input', runCompression);
+
+      downloadBtn.addEventListener('click', () => {
+        if (!compressedBlob) return;
+        const a = document.createElement('a');
+        const baseName = (originalFile?.name || 'image').replace(/\.[^.]+$/, '');
+        a.href = URL.createObjectURL(compressedBlob);
+        a.download = `${baseName}-compressed.jpg`;
+        a.click();
+        showToast('تم تحميل الصورة المضغوطة!');
+      });
+
+      copyStatsBtn.addEventListener('click', () => {
+        copyText(`الحجم الأصلي: ${beforeEl.textContent} | بعد الضغط: ${afterEl.textContent} (${savedEl.textContent})`);
+      });
+    }
+
+    // =========================================================
+    // TOOL 3: QR Generator
+    // =========================================================
+    function initQrGenerator(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <label for="qr-input" class="block text-sm font-bold text-slate-300 mb-2">أدخل الرابط أو النص:</label>
+            <div class="flex gap-2">
+              <input id="qr-input" type="text" value="https://adawatak.vercel.app" placeholder="https://example.com أو أي نص..."
+                class="flex-1 px-4 py-3 rounded-xl bg-[#151a30] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <button id="qr-copy-text" type="button" title="نسخ النص"
+                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 shrink-0">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>نسخ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label for="qr-size" class="text-xs font-bold text-slate-300">الحجم:</label>
+              <select id="qr-size" class="bg-[#151a30] border border-slate-700 text-white text-xs rounded-xl px-3 py-2">
+                <option value="200">200 × 200</option>
+                <option value="260" selected>260 × 260</option>
+                <option value="340">340 × 340</option>
+              </select>
+            </div>
+            <button id="qr-generate-btn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 text-white text-sm font-bold shadow-lg transition-all">
+              توليد الرمز
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center justify-center gap-4 p-6 rounded-2xl bg-[#151a30] border border-slate-800">
+            <div id="qr-output" class="p-4 bg-white rounded-2xl shadow-xl"></div>
+            <button id="qr-download-btn" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>تحميل رمز QR كصورة PNG</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const qrInput = document.getElementById('qr-input');
+      const qrSize = document.getElementById('qr-size');
+      const qrOutput = document.getElementById('qr-output');
+      const genBtn = document.getElementById('qr-generate-btn');
+      const dlBtn = document.getElementById('qr-download-btn');
+      const copyBtn = document.getElementById('qr-copy-text');
+
+      function renderQR() {
+        const val = qrInput.value.trim();
+        if (!val) {
+          showToast('يرجى إدخال نص أو رابط أولاً', true);
+          return;
+        }
+        const size = Number(qrSize.value);
+        qrOutput.innerHTML = '';
+        if (window.QRCode) {
+          new QRCode(qrOutput, {
+            text: val,
+            width: size,
+            height: size,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        } else {
+          qrOutput.innerHTML = '<p class="text-rose-500 text-xs">تعذر تحميل مكتبة QR</p>';
+        }
+      }
+
+      genBtn.addEventListener('click', renderQR);
+      qrSize.addEventListener('change', renderQR);
+      copyBtn.addEventListener('click', () => copyText(qrInput.value));
+
+      dlBtn.addEventListener('click', () => {
+        const canvas = qrOutput.querySelector('canvas');
+        const img = qrOutput.querySelector('img');
+        let url = '';
+        if (canvas) {
+          url = canvas.toDataURL('image/png');
+        } else if (img && img.src) {
+          url = img.src;
+        }
+        if (!url) {
+          showToast('قم بتوليد رمز QR أولاً', true);
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qrcode.png';
+        a.click();
+        showToast('تم تحميل صورة QR بنجاح!');
+      });
+
+      renderQR();
+    }
+
+    // =========================================================
+    // TOOL 4: CV Maker
+    // =========================================================
+    function initCvMaker(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Form -->
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الكامل</label>
+              <input id="cv-name" type="text" value="محمد حلمي" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151a30] border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف / البريد</label>
+              <input id="cv-phone" type="text" value="01000000000 • email@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151a30] border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">المهارات (افصل بينها بفاصلة)</label>
+              <textarea id="cv-skills" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151a30] border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">HTML, CSS, JavaScript, العمل الجماعي, حل المشكلات</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">التعليم</label>
+              <textarea id="cv-edu" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151a30] border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">بكالوريوس علوم الحاسب — جامعة القاهرة (2024)</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الخبرات</label>
+              <textarea id="cv-exp" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151a30] border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">مطور واجهات ويب مبتدئ — تصميم صفحات تفاعلية سريعة ومتجاوبة مع الهواتف.</textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="cv-print-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-sm font-bold shadow-lg">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>تحميل PDF / طباعة</span>
+              </button>
+              <button id="cv-copy-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>نسخ النص</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Preview -->
+          <div id="cv-printable" class="bg-white text-slate-900 rounded-2xl p-5 shadow-xl border border-slate-200 flex flex-col gap-4">
+            <div class="border-b-2 border-indigo-600 pb-3">
+              <h3 id="prev-name" class="text-2xl font-black text-slate-900">محمد حلمي</h3>
+              <p id="prev-phone" class="text-xs font-semibold text-indigo-700 mt-1"></p>
+            </div>
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1.5">المهارات</h4>
+              <div id="prev-skills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1">التعليم</h4>
+              <p id="prev-edu" class="text-xs leading-relaxed text-slate-700 whitespace-pre-line"></p>
+            </div>
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1">الخبرات</h4>
+              <p id="prev-exp" class="text-xs leading-relaxed text-slate-700 whitespace-pre-line"></p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const fields = ['cv-name', 'cv-phone', 'cv-skills', 'cv-edu', 'cv-exp'];
+      function updatePreview() {
+        const name = document.getElementById('cv-name').value.trim() || 'الاسم الكامل';
+        const phone = document.getElementById('cv-phone').value.trim() || 'بيانات التواصل';
+        const skillsRaw = document.getElementById('cv-skills').value;
+        const edu = document.getElementById('cv-edu').value.trim() || '—';
+        const exp = document.getElementById('cv-exp').value.trim() || '—';
+
+        document.getElementById('prev-name').textContent = name;
+        document.getElementById('prev-phone').textContent = phone;
+        document.getElementById('prev-edu').textContent = edu;
+        document.getElementById('prev-exp').textContent = exp;
+
+        const skillsList = skillsRaw.split(/[,،\n]+/).map(s => s.trim()).filter(Boolean);
+        document.getElementById('prev-skills').innerHTML = skillsList.length
+          ? skillsList.map(s => `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold">${escapeHtml(s)}</span>`).join('')
+          : '<span class="text-xs text-slate-400">—</span>';
+      }
+
+      fields.forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+      document.getElementById('cv-print-btn').addEventListener('click', () => window.print()
