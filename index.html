@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="STUDY MASTER — موقع مذاكرة شخصي خفيف واحترافي.">
+  <title>STUDY MASTER</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="global-watermark">𓅓 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚</div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">SM<span>•</span></div><div><strong>STUDY</strong><b>MASTER</b><small>مساحتك للتركيز</small></div></div>
+      <nav id="mainNav">
+        <button class="active" data-view="home"><span>⌂</span>الرئيسية</button>
+        <button data-view="schedule"><span>◷</span>تنظيم الوقت</button>
+        <button data-view="subjects"><span>▦</span>المواد</button>
+        <button data-view="tasks"><span>✓</span>المهام</button>
+        <button data-view="summary"><span>✦</span>التلخيص</button>
+        <button data-view="quiz"><span>◇</span>الاختبارات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="ghost-btn" id="exportBtn">⇩ تصدير نسخة</button>
+        <label class="ghost-btn file-btn">⇧ استيراد نسخة<input id="importInput" type="file" accept="application/json"></label>
+        <button class="danger-link" id="clearBtn">حذف كل البيانات</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow" id="dateLabel"></p><h1 id="pageTitle">مساحتك للإنجاز</h1></div><div class="top-actions"><span class="save-state">● محفوظ محليًا</span><button class="avatar">م</button></div></header>
+      <section class="section-wrap">
+        <div class="section-signature">𓅓 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚</div>
+
+        <section class="view active-view" id="view-home">
+          <div class="hero"><div><span class="pill">جلسة جديدة • جاهز؟</span><h2>مرحبًا بك، <em>يا بطل.</em></h2><p>خطوة واحدة الآن تكفي. رتّب يومك، ثم ابدأ بهدوء.</p><button class="primary" data-goto="schedule">ابدأ جلسة مذاكرة <span>←</span></button></div><div class="hero-orbit"><div class="orbit-number"><span id="statProgressHero">0</span><small>%</small></div><span>إنجازك الكلي</span></div></div>
+          <div class="stats-grid"><div class="metric blue"><span class="metric-icon">◈</span><div><strong id="statLessons">0/0</strong><small>دروس مكتملة</small></div><i>↗</i></div><div class="metric purple"><span class="metric-icon">↗</span><div><strong id="statProgress">0%</strong><small>نسبة الإنجاز</small></div><i>↗</i></div><div class="metric green"><span class="metric-icon">✓</span><div><strong id="statTasks">0</strong><small>مهام اليوم</small></div><i>↗</i></div><div class="metric orange"><span class="metric-icon">◷</span><div><strong id="statHours">0.0</strong><small>ساعات المذاكرة</small></div><i>↗</i></div></div>
+          <div class="two-col"><div class="card"><div class="card-head"><h3>مهام اليوم</h3><button class="text-btn" data-goto="tasks">عرض الكل ←</button></div><div class="task-list" id="homeTasks"></div></div><div class="card"><div class="card-head"><h3>جلسة التركيز</h3><span class="live-dot">● مباشر</span></div><div id="homeTimer"></div></div></div>
+          <div class="quote-card"><span>✦</span><div><strong>تذكّر</strong><p>التقدم الصغير كل يوم يصنع نتيجة كبيرة.</p></div><span class="quote-mark">“</span></div>
+        </section>
+
+        <section class="view" id="view-schedule"><div class="view-head"><div><p class="eyebrow">تنظيم اليوم</p><h2>جدول مذاكرتك</h2></div><button class="primary" id="addScheduleBtn">+ إضافة جلسة</button></div><div class="two-col"><div class="card"><div class="card-head"><h3>جلسات اليوم</h3></div><div class="timeline" id="scheduleList"></div></div><div class="card"><div class="card-head"><h3>مؤقت Pomodoro</h3></div><div id="scheduleTimer"></div></div></div></section>
+
+        <section class="view" id="view-subjects"><div class="view-head"><div><p class="eyebrow">مكتبتك</p><h2>المواد والدروس</h2></div><button class="primary" id="addSubjectBtn">+ إضافة مادة</button></div><div class="subject-grid" id="subjectsList"></div></section>
+
+        <section class="view" id="view-tasks"><div class="view-head"><div><p class="eyebrow">قائمة اليوم</p><h2>مهامك اليومية</h2></div><button class="primary" id="addTaskBtn">+ مهمة جديدة</button></div><div class="card"><div class="card-head"><h3 id="tasksRemaining">0 مهام متبقية</h3></div><div class="full-task-list" id="tasksList"></div></div></section>
+
+        <section class="view" id="view-summary"><div class="view-head"><div><p class="eyebrow">مراجعة أسرع</p><h2>تلخيص الدرس</h2></div></div><div class="summary-grid"><div class="card"><div class="card-head"><h3>النص الأصلي</h3></div><textarea class="lesson-input" id="lessonText" placeholder="الصق نص الدرس هنا..."></textarea><div class="summary-actions"><button class="primary" id="summarizeBtn">استخراج أهم النقاط ✦</button><span>تلخيص محلي تجريبي</span></div></div><div class="card"><div class="card-head"><h3>ملخص منظم</h3></div><div class="ai-note">ⓘ هذه نسخة محلية تجريبية. لا يوجد اتصال بذكاء اصطناعي حاليًا. لإضافة AI مستقبلًا، اربط طلبًا آمنًا عبر Backend أو Serverless Function ولا تضع المفتاح هنا.</div><div id="summaryOutput"><div class="empty">سيظهر الملخص هنا بعد إضافة النص</div></div></div></div></section>
+
+        <section class="view" id="view-quiz"><div class="view-head"><div><p class="eyebrow">اختبر نفسك</p><h2>الاختبارات</h2></div><button class="primary" id="addQuizBtn">+ إضافة سؤال</button></div><div class="card"><div class="card-head"><h3>اختبار سريع</h3></div><div class="quiz-list" id="quizList"></div><div class="quiz-footer" id="quizFooter"></div></div></section>
+      </section>
+      <footer><span>تطوير 𓅓 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅 𝑯𝒆𝒍𝒎𝒚</span><span>Developed by Mohamed Helmy</span><span>بياناتك تبقى على جهازك</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
